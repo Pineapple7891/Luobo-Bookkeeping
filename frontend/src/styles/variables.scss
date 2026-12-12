@@ -1,0 +1,14 @@
+:root {
+  --app-primary: #c67e48;
+  --app-primary-dark: #a5643a;
+  --app-expense: #f56c6c;
+  --app-income: #19be6b;
+  --app-bg: #f7f4f0;
+  --app-surface: #ffffff;
+  --app-text: #323233;
+  --app-text-muted: #969799;
+  --app-border: #ebedf0;
+
+  /* 覆盖 Vant 主色 */
+  --van-primary-color: var(--app-primary);
+}

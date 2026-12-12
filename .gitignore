@@ -1,0 +1,17 @@
+# 后端构建产物
+target/
+data/
+
+# 前端依赖与构建产物
+frontend/node_modules/
+frontend/dist/
+frontend/dev-dist/
+src/main/resources/static/
+
+# IDE / 日志
+.idea/
+*.log
+*.iml
+
+# Claude Code 本机配置（含本地绝对路径与命令授权，不应入库）
+.claude/settings.local.json

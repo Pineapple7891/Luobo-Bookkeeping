@@ -1,0 +1,51 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+    session:
+      timeout: 7d
+      cookie:
+        http-only: true
+        same-site: lax
+
+spring:
+  datasource:
+    url: jdbc:sqlite:${APP_DATA_DIR:./data}/app.db
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 1          # SQLite 写串行，1 连接最稳
+      connection-init-sql: PRAGMA foreign_keys = ON
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:schema.sql
+  web:
+    resources:
+      static-locations: classpath:/static/
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl   # 生产默认关闭；本地调试可覆盖为 org.apache.ibatis.logging.stdout.StdOutImpl
+
+app:
+  ai:
+    base-url: ${AI_BASE_URL:https://api.openai.com/v1}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:gpt-4o-mini}
+    timeout-ms: ${AI_TIMEOUT_MS:10000}
+    temperature: 0
+  backup:
+    enabled: ${APP_BACKUP_ENABLED:true}
+    dir: ${APP_BACKUP_DIR:./data/backups}
+    cron: "${APP_BACKUP_CRON:0 30 3 * * *}"
+    keep: ${APP_BACKUP_KEEP:7}
+
+logging:
+  level:
+    root: info
