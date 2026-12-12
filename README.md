@@ -90,7 +90,7 @@ mvn clean package
 java -jar target/ai-bookkeeping-0.0.1.jar
 ```
 
-打开 `http://localhost:8080`。同一 Wi-Fi 下可用手机访问 `http://<电脑局域网IP>:8080`。
+打开 `http://localhost:9999`。同一 Wi-Fi 下可用手机访问 `http://<电脑局域网IP>:9999`。
 
 首次启动会自动创建 `data/app.db`，并写入：
 
@@ -103,10 +103,10 @@ java -jar target/ai-bookkeeping-0.0.1.jar
 ### 开发模式
 
 ```bash
-# 终端 1：后端（:8080）
+# 终端 1：后端（:9999）
 mvn spring-boot:run
 
-# 终端 2：前端（:5173，Vite 代理 /api 到 8080）
+# 终端 2：前端（:5173，Vite 代理 /api 到 9999）
 cd frontend && npm run dev
 ```
 
@@ -182,33 +182,11 @@ AI_MODEL=deepseek-chat
 
 所有响应统一为 `{"code":0,"message":"ok","data":...}`；未登录访问受保护接口返回 HTTP 401。金额接口使用元（最多两位小数），数据库以分（BIGINT）存储。
 
-## 测试
-
-```bash
-mvn test                    # 55 个后端测试
-cd frontend && npm test     # 12 个前端测试
-```
-
-覆盖：鉴权与用户隔离、修改密码、AI 工具调用与规则兜底、自定义分类注入、金额转分与余额联动、按月/全部查询、统计百分比、定时备份、前端 Store 与 AI 草稿卡片。
-
-## Docker
-
-```bash
-docker build -t ai-bookkeeping .
-docker run -d --name ai-bookkeeping \
-  -p 8080:8080 \
-  -v ./data:/app/data \
-  -e AI_API_KEY=sk-xxx \
-  ai-bookkeeping
-```
-
-宿主机 `./data` 中包含 `app.db` 与 `backups/`。构建镜像使用 JDK 8 的 Maven 镜像，运行镜像使用 `eclipse-temurin:8-jre-jammy`（glibc），避免 sqlite-jdbc 原生库的 musl 兼容问题。
-
 ## 配置项
 
 | 环境变量 | 默认值 | 说明 |
 |---|---|---|
-| `SERVER_PORT` | `8080` | HTTP 端口 |
+| `SERVER_PORT` | `9999` | HTTP 端口 |
 | `APP_DATA_DIR` | `./data` | SQLite 数据目录 |
 | `AI_BASE_URL` | `https://api.openai.com/v1` | OpenAI 兼容接口地址 |
 | `AI_API_KEY` | 空 | API Key |
@@ -232,17 +210,7 @@ docker run -d --name ai-bookkeeping \
 - [ ] 数据导入与恢复（JSON / 备份还原）
 - [ ] 多币种
 - [ ] 会话持久化与改密后全端下线
-- [ ] 升级 Spring Boot 3 / Java 17
 - [ ] 更完善的无障碍与桌面端布局
-
-## Contributing
-
-欢迎 Issue 和 PR。提交前请确保：
-
-```bash
-mvn test
-cd frontend && npm test && npm run build
-```
 
 ## License
 

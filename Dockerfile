@@ -24,5 +24,5 @@ WORKDIR /app
 COPY --from=be /be/target/ai-bookkeeping-0.0.1.jar /app/app.jar
 RUN mkdir -p /app/data
 ENV APP_DATA_DIR=/app/data
-EXPOSE 8080
+EXPOSE 9999
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
